@@ -1,7 +1,7 @@
 // BTC Ledger bot: trend-following with drawdown control (btc-ledger/v1).
 //
 // Strategy (see STRATEGY.md): enter only on a confirmed broad uptrend
-// (8-candle mean above 32-candle mean, positive 12-candle momentum, at least
+// (8-candle mean above 32-candle mean, 12-candle momentum above 1%, at least
 // two of the three assets trending up), 33% of total holdings per asset, then
 // hold through noise. Exits: 2.5% stop-loss from the entry fill, 5% trailing
 // stop from the position peak, and a one-shot portfolio circuit breaker at 3%
@@ -31,7 +31,7 @@ const FEE_DEN = 10000n;
 const FAST = 8; // candles in the fast mean
 const SLOW = 32; // candles in the slow mean (also the warm-up)
 const MOM_LB = 12; // candles for the momentum lookback
-const MOM_MIN_BPS = 0; // momentum must be positive (x10000 cross-multiplied)
+const MOM_MIN_BPS = 100; // momentum must beat 1% over 12 candles (x10000 cross-multiplied)
 const BUY_PCT = 33; // percent of total holdings per first entry
 const COOLDOWN = 4; // steps to wait before re-entering an asset after a sell
 const LOSS_BPS = 250; // stop-loss from the entry fill price (2.5%)

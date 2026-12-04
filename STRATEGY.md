@@ -24,7 +24,10 @@ uses for the circuit breaker matches the engine's to within rounding.
 
 - Trend: the mean of the last 8 closes is above the mean of the last 32
   closes (8-candle vs 32-candle simple moving average crossover).
-- Momentum: the close is above the close 12 candles (3 h) ago.
+- Momentum: the close is at least 1% above the close 12 candles (3 h) ago.
+  A merely-positive drift in a flat market does not count as a trend — this
+  revision (finisher, 4 Dec) raised the bar from "positive" after the first
+  build entered a flat market early and gave back 1.5% in the first half.
 - Breadth: at least two of the three assets are in an uptrend at the same
   time (a broad move, not a single-asset bounce).
 - Warm-up: at least 32 closes seen; no re-entry within 4 steps of a sell.
@@ -58,7 +61,8 @@ and no network, so the two grading executions agree exactly.
 
 | Window | Score (BTC) | Final (BTC) | Worst DD | Trades |
 |---|---|---|---|---|
-| Practice 2026-12-01–04 (full) | **1.0601** | 1.0869 | 2.46% | 3 |
+| Practice 2026-12-01–04 (full, revised) | **1.0568** | 1.0778 | 1.95% | 3 |
+| Practice 2026-12-01–04 (full, first build) | 1.0601 | 1.0869 | 2.46% | 3 |
 | Practice first half (flat) | 0.9844 | 0.9982 | 1.38% | 3 |
 | Practice second half (rally) | 1.0468 | 1.0700 | 2.18% | 5 |
 | Hold (never trades) | 1.0000 | 1.0000 | 0% | 0 |
